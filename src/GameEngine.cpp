@@ -14,11 +14,13 @@ GameEngine::GameEngine()
     randVal = (rand() % (2 - 1 + 1)) + 1; // Magic Number
     if (_roundController->startNewGame() == GameMode::PvE)
     {
+        std::cout << "Enter Player 1 Name: ";
         std::getline(std::cin, player1Name);
         player2Name = "AI";
     }
     else
     {
+        std::cout << "Enter Player 1 Name: ";
         std::getline(std::cin, player1Name);
         std::cout << "Enter Player 2 Name: ";
         std::getline(std::cin, player2Name);
@@ -130,6 +132,7 @@ GameEngine::GameEngine()
                 isRoundTerminated = _roundController->terminateRound(winner);
                 break;
             case RoundStatus::Draw:
+                winner = std::nullopt;
                 isRoundTerminated = _roundController->terminateRound(winner);
                 break;
             case RoundStatus::Pass:

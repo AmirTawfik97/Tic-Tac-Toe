@@ -13,5 +13,6 @@ inline int readInt()
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Please enter a number: ";
     }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     return value;
 }

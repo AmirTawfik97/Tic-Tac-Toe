@@ -54,7 +54,7 @@ namespace RoundManager
     {
         if (winner)
         {
-            std::cout << std::format("{} Won this round!\n",winner.value().getName());
+            std::cout << std::format("{} Won this round!\n", winner.value().getName());
         }
         else
         {
