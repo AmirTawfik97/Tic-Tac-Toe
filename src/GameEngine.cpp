@@ -120,20 +120,12 @@ GameEngine::GameEngine()
             switch (roundStatus)
             {
             case RoundStatus::Win:
-                checkWinner(sym.value());
-                winner.value().incrementScore();
-                playerList[0].toggleSymbol();
-                playerList[1].toggleSymbol();
-                if (playerList[0].getSymbol() == 'X')
-                    currPlayer = playerList[0];
-                else
-                    currPlayer = playerList[1];
-                map.resetMap();
+                checkWinner(sym.value()).incrementScore();
+                winner = checkWinner(sym.value());
                 isRoundTerminated = _roundController->terminateRound(winner);
                 break;
             case RoundStatus::Draw:
-                winner = std::nullopt;
-                map.resetMap();
+                winner.reset();
                 isRoundTerminated = _roundController->terminateRound(winner);
                 break;
             case RoundStatus::Pass:
@@ -147,8 +139,15 @@ GameEngine::GameEngine()
                 break;
             }
         }
+        
         isRoundTerminated = false;
+        map.resetMap();
+        playerList[0].toggleSymbol();
+        playerList[1].toggleSymbol();
+        currPlayer = playerList[0].getSymbol() == 'X' ? playerList[0] : playerList[1];
+
         showPlayerScores();
+
         std::cout << "***********************************\n";
         if (maxScoreReached())
         {
@@ -183,22 +182,9 @@ ErrorType GameEngine::playerInput(int pos) const
         return ErrorType::out_of_bound;
 }
 
-void GameEngine::checkWinner(const char& symbol)
+Player& GameEngine::checkWinner(const char& symbol)
 {
-    if (symbol == 'O')
-    {
-        if (playerList[0].getSymbol() == 'O')
-            winner = playerList[0];
-        else
-            winner = playerList[1];
-    }
-    else if (symbol == 'X')
-    {
-        if (playerList[0].getSymbol() == 'X')
-            winner = playerList[0];
-        else
-            winner = playerList[1];
-    }
+    return playerList[0].getSymbol() == symbol ? playerList[0] : playerList[1];
 }
 
 bool GameEngine::maxScoreReached() const

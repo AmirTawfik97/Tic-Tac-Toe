@@ -40,7 +40,7 @@ public:
   void showPlayerScores() const;
 
   ErrorType playerInput(int pos) const;
-  void checkWinner(const char& symbol);
+  Player& checkWinner(const char& symbol);
   bool maxScoreReached() const;
   void switchCurrentPlayer();
   void setMap(const Player& curr, const int pos);
