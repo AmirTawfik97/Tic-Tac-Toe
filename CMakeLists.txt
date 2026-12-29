@@ -17,7 +17,6 @@ file(GLOB_RECURSE SOURCE_FILES
 
 # Create executable
 add_executable(TicTacToe 
-              ${CMAKE_SOURCE_DIR}/main.cpp
               ${SOURCE_FILES}
 )
 

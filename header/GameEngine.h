@@ -1,9 +1,11 @@
 #pragma once
 
+#include <memory>
+#include <optional>
 
-#include "HelperMethods.h"
 #include "Map.h"
 #include "Player.h"
+#include "RoundController.h"
 
 enum class ErrorType
 {
@@ -13,32 +15,18 @@ enum class ErrorType
   MAX = invalid
 };
 
-enum class GameMode
-{
-  PvE = 1,
-  PvP = 2,
-  MAX = PvP
-};
-
-enum class RoundStatus
-{
-  Win,
-  Draw,
-  Pass,
-  MAX = Pass
-};
-
 class GameEngine
 {
 
 private:
   Map map;
   Player playerList[2];
-  Player* currPlayer;
-  Player* winner;
-  static int round;
+  Player currPlayer;
+  std::optional<Player> winner;
+  bool isRoundTerminated{ false };
   unsigned int maxScore = 0;
-  GameMode mode;
+  std::unique_ptr<RoundController> _roundController;
+
   // Singleton Class
   static GameEngine* gameEngine_Ptr;
   GameEngine();
@@ -48,20 +36,20 @@ public:
   static GameEngine* getInstance();
   GameEngine(const GameEngine& GEngine) = delete;
 
-  /* Game Engine Functions */ 
-  void StartNewGame();
+  /* Game Engine Functions */
   void showPlayerScores() const;
-  void printMap() const;
-  void startRound();
-  ErrorType playerInput(Player* currPlayer, int pos);
-  RoundStatus checkWinner();
-  bool maxScoreReached();
-  void terminateRound(Player* winner = NULL);
-  void terminateGame();
-  Player* getCurrentPlayer() const;
+
+  ErrorType playerInput(const Player& currPlayer, int pos) const;
+  void checkWinner(const char& symbol);
+  bool maxScoreReached() const;
+  Player getCurrentPlayer() const;
   void switchCurrentPlayer();
-  Player* getWinner();
-  void setMap(const Player* curr, const int pos);
+  std::optional<Player> getWinner() const;
+  void setMap(const Player& curr, const int pos);
+
+private:
+  void printMap() const;
+
 
   virtual ~GameEngine();
 };
