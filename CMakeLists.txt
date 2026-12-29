@@ -12,6 +12,7 @@ set(INC_DIR ${CMAKE_SOURCE_DIR}/header)
 
 # Collect sources
 file(GLOB_RECURSE SOURCE_FILES
+    "${SRC_DIR}/core/*.cpp"
     "${SRC_DIR}/*.cpp"
 )
 
