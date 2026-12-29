@@ -15,19 +15,16 @@ namespace RoundManager
         std::cout << "1 - Human vs Human\n";
         std::cout << "2 - Human vs AI (Requires Ollama)\n";
 
-        int gameMode{ 0 };
-        while (gameMode != 1 || gameMode != 2)
+        while (true)
         {
             std::cout << "Enter Game Mode: ";
-            gameMode = readInt();
-            if (gameMode < 1 && gameMode > 2)
-                std::cout << "\nEnter a valid Game Mode(1 or 2)!";
-            else
-            {
-                break;
-            }
+            const int gameMode = readInt();
+
+            if (gameMode == 1 || gameMode == 2)
+                return static_cast<GameMode>(gameMode);
+
+            std::cout << "Enter a valid Game Mode (1 or 2)!\n";
         }
-        return GameMode(gameMode);
     }
 
     void RoundController::startRound(const Player& currPlayer)
