@@ -27,12 +27,22 @@ public:
 
   virtual void print(std::ostream& os) const override;
 
+  /// @brief get a Player name
+  /// @return player name string
   std::string getName() const;
 
+  /// @brief get a player score
+  /// @return player score
   unsigned int getScore() const;
+  
+  /// @brief increment a player score
   void incrementScore();
 
+  /// @brief get a player symbol
+  /// @return the player symbol char
   char getSymbol() const;
+  
+  /// @brief switched a player current sybol to another symbol
   void toggleSymbol();
 
   virtual ~Player();
