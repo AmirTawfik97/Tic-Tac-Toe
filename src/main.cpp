@@ -1,5 +1,13 @@
+#include <iostream>
+#include <conio.h>
+
 #include "GameEngine.h"
 
+void waitForKey()
+{
+    std::cout << "Press any key to exit..." << std::flush;
+    _getch();
+}
 
 int main()
 {
@@ -10,9 +18,8 @@ int main()
 
 	GameEngine::getInstance();
 
-	char terminate{ '_' };
-	std::cout << "Thank You for Playing !\nPress any key to terminate...";
-	std::cin >> terminate;
+	std::cout << "Thank You for Playing !\n";
+    waitForKey();
 
 	return 0;
 }

@@ -2,8 +2,6 @@
 #include "HelperMethods.h"
 #include <format>
 
-GameEngine* GameEngine::gameEngine_Ptr = nullptr;
-
 GameEngine::GameEngine()
     : winner{ std::nullopt }, _roundController{ std::make_unique<RoundController>() }
 {
@@ -76,6 +74,11 @@ GameEngine::GameEngine()
 
     map = Map();
 
+    run();
+}
+
+void GameEngine::run()
+{
     /* Game Super Loop */
     for (;;)
     {
@@ -209,19 +212,10 @@ void GameEngine::setMap(const Player& curr, const int pos)
     map.updateMap(pos, curr.getSymbol());
 }
 
-GameEngine* GameEngine::getInstance()
+GameEngine& GameEngine::getInstance()
 {
-    if (gameEngine_Ptr == NULL)
-    {
-        gameEngine_Ptr = new GameEngine();
-        return gameEngine_Ptr;
-    }
-    else
-        return gameEngine_Ptr;
+    static std::unique_ptr<GameEngine> instance(new GameEngine());
+    return *instance;
 }
 
-GameEngine::~GameEngine()
-{
-    delete gameEngine_Ptr;
-    gameEngine_Ptr = NULL;
-}
+GameEngine::~GameEngine() {}
