@@ -133,6 +133,7 @@ GameEngine::GameEngine()
                 break;
             case RoundStatus::Draw:
                 winner = std::nullopt;
+                map.resetMap();
                 isRoundTerminated = _roundController->terminateRound(winner);
                 break;
             case RoundStatus::Pass:
