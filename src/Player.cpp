@@ -48,11 +48,6 @@ std::string Player::getName() const
   return this->name;
 }
 
-void Player::setName(std::string name)
-{
-  this->name = name;
-}
-
 unsigned int Player::getScore() const
 {
   return this->score;

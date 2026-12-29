@@ -1,7 +1,5 @@
 #include "GameEngine.h"
-#include "HelperMethods.h"
-#include <format>
-#include <memory>
+
 
 int main()
 {
@@ -10,8 +8,7 @@ int main()
 	 * Instantiate a new GameEngine
 	 */
 
-	std::unique_ptr<RoundController> controller =  std::make_unique<RoundController>();
-	GameEngine* game = GameEngine::getInstance();
+	GameEngine::getInstance();
 
 	char terminate{ '_' };
 	std::cout << "Thank You for Playing !\nPress any key to terminate...";

@@ -93,7 +93,7 @@ GameEngine::GameEngine()
             {
                 std::cout << std::format("{}'s input: ", currPlayer.getName());
                 pos = readInt();
-                inputStatus = playerInput(currPlayer, pos);
+                inputStatus = playerInput(pos);
                 switch (inputStatus)
                 {
                 case ErrorType::NoErr:
@@ -170,7 +170,7 @@ void GameEngine::showPlayerScores() const
     std::cout << playerList[1] << std::endl;
 }
 
-ErrorType GameEngine::playerInput(const Player& currPlayer, int pos) const
+ErrorType GameEngine::playerInput(int pos) const
 {
     if (pos >= 1 && pos <= 9)
     {
@@ -210,22 +210,12 @@ bool GameEngine::maxScoreReached() const
         return false;
 }
 
-Player GameEngine::getCurrentPlayer() const
-{
-    return this->currPlayer;
-}
-
 void GameEngine::switchCurrentPlayer()
 {
     if (currPlayer == playerList[0])
         currPlayer = playerList[1];
     else
         currPlayer = playerList[0];
-}
-
-std::optional<Player> GameEngine::getWinner() const
-{
-    return this->winner;
 }
 
 void GameEngine::setMap(const Player& curr, const int pos)

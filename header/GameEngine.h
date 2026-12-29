@@ -39,12 +39,10 @@ public:
   /* Game Engine Functions */
   void showPlayerScores() const;
 
-  ErrorType playerInput(const Player& currPlayer, int pos) const;
+  ErrorType playerInput(int pos) const;
   void checkWinner(const char& symbol);
   bool maxScoreReached() const;
-  Player getCurrentPlayer() const;
   void switchCurrentPlayer();
-  std::optional<Player> getWinner() const;
   void setMap(const Player& curr, const int pos);
 
 private:

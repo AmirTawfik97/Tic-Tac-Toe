@@ -28,7 +28,6 @@ public:
   virtual void print(std::ostream& os) const override;
 
   std::string getName() const;
-  void setName(std::string name);
 
   unsigned int getScore() const;
   void incrementScore();
