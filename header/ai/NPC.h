@@ -1,3 +1,5 @@
+#pragma once
+
 // #include "Client.h"
 // #include "Player.h"
 // #include "Map.h"

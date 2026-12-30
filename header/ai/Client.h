@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 #include <optional>
 
@@ -5,37 +7,36 @@
 
 namespace llmclient
 {
-    struct ClientBase
+    struct ClientConfig
     {
-        httplib::Client client;
+        std::string host{ "http://localhost:11434" };
         std::string endpoint{ "/v1/responses" };
-        std::string api_key{ "" };
-        httplib::Headers headers;
+        std::string modelName{"llama3.2:3b"};
         int connection_timeout{ 30 };
-        int read_timeout{ 30 };
-        int write_timeout{ 30 };
+        int read_timeout {30};
+        int write_timeout{30};
+        int maxOutputTokens{ 20 }; // The output is just a number
     };
 
     class ModelClient
     {
     private:
-        ClientBase clientBase;
-        std::string modelName{"llama3.2:3b"};
-        int maxOutputTokens{20}; // The output is just a number
-
+        ClientConfig config;
+        httplib::Client client;
+        
     public:
-        explicit ModelClient(const ClientBase& client);
+        explicit ModelClient(const ClientConfig& clientConfig);
 
         std::string ask(const std::string& prompt,
             const std::optional<std::string>& instructions = std::nullopt,
             std::optional<int> maxOutputTokens = std::nullopt);
 
     private:
-        std::string build_request(const std::string& prompt,
+        std::string buildRequest(const std::string& prompt,
             const std::optional<std::string>& instructions,
             int max_output_tokens);
 
-        std::string parse_response(const std::string& body);
+        std::string parseResponse(const std::string& body);
     };
 } // namespace llmclient
 
