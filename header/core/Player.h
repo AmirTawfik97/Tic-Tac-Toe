@@ -14,11 +14,11 @@ private:
   static unsigned int p_count;
 
 public:
-  Player();
-  Player(std::string name, char sym);
+  explicit Player();
+  explicit Player(std::string name, char sym);
 
-  Player(const Player& player);
-  Player(Player&& player) = default;
+  explicit Player(const Player& player);
+  explicit Player(Player&& player) = default;
 
   Player& operator=(const Player& player) = default;
   Player& operator=(Player&& player) = default;
