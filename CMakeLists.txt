@@ -12,8 +12,19 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# # Keep MSVC away from MSYS2's headers and libraries
+# if(MSVC)
+#     set(CMAKE_IGNORE_PREFIX_PATH "C:/msys64/ucrt64;C:/msys64/mingw64;C:/msys64/usr")
+# endif()
+
 # Options
 option(USE_FAST_FETCH "Fast fetch mode" ON)
+
+# Plain HTTP to localhost needs none of httplib's optional libraries
+set(HTTPLIB_USE_OPENSSL_IF_AVAILABLE OFF)
+set(HTTPLIB_USE_ZLIB_IF_AVAILABLE OFF)
+set(HTTPLIB_USE_BROTLI_IF_AVAILABLE OFF)
+set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF)
 
 project(${PROJECT_NAME} VERSION 2.0 LANGUAGES CXX)
 
