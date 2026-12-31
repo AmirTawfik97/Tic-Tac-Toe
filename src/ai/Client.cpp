@@ -7,7 +7,7 @@ using JSON = nlohmann::json;
 
 namespace llmclient
 {
-    ModelClient::ModelClient(const ClientConfig& clientConfig)
+    ModelClient::ModelClient(ClientConfig clientConfig)
         : config{ clientConfig }, client(config.host)
     {
         client.set_connection_timeout(config.connection_timeout);

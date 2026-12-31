@@ -1,10 +1,10 @@
 #include "NPC.h"
 
-// namespace AIPlayer
-// {
-//     NPC::NPC(const Player& ai, const Client& client, const Difficulty& diff)
-//     : Player(ai), client{client}, difficulty{diff}
-//     {
-        
-//     }
-// }
+namespace AIPlayer
+{
+    NPC::NPC(std::unique_ptr<Client> client, const Difficulty& diff, const char& sym)
+        : Actor("AI", sym), client{ std::make_unique<Client>(client) }, difficulty{ diff }
+    {
+    }
+
+}

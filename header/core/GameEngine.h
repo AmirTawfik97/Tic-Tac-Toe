@@ -2,11 +2,12 @@
 
 #include <memory>
 #include <optional>
-#include <string>
+#include <vector>
 
 #include "Map.h"
-#include "Player.h"
+#include "Actor.h"
 #include "RoundController.h"
+#include "Client.h"
 
 enum class ErrorType
 {
@@ -18,16 +19,6 @@ enum class ErrorType
 
 class GameEngine
 {
-
-private:
-  Map map;
-  Player playerList[2];
-  Player currPlayer;
-  std::optional<Player> winner;
-  bool isRoundTerminated{ false };
-  unsigned int maxScore = 0;
-  std::unique_ptr<RoundController> _roundController;
-
   // Singleton Class
   GameEngine();
 
@@ -39,7 +30,10 @@ public:
 
   /* Game Engine Functions */
 private:
-  /// @brief Run Game loop
+  
+  Client& createClient() const;
+
+/// @brief Run Game loop
   void run();
 
   /// @brief Shows player Score
@@ -53,7 +47,7 @@ private:
   /// @brief Update the winner player based on the complete symbol
   /// @param symbol the symbol that completes a full (Row/Column/Diagonal)
   /// @return the winner player
-  Player& checkWinner(const char& symbol);
+  Actor& checkWinner(const char& symbol);
 
   /// @brief checks if maximum score is reached
   /// @return if the maximum score is reached
@@ -65,8 +59,17 @@ private:
   /// @brief updates the map with a valid player's input
   /// @param curr current player
   /// @param pos valid input position
-  void setMap(const Player& curr, const int pos);
+  void setMap(const Actor& curr, const int pos);
 
   /// @brief print the current map
   void printMap() const;
+
+private:
+  Map map;
+  std::vector<Actor&> playerList{2};
+  Actor* currPlayer;
+  std::optional<Actor*> winner;
+  bool isRoundTerminated{ false };
+  unsigned int maxScore = 0;
+  std::unique_ptr<RoundController> _roundController;
 };

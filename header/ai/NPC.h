@@ -1,30 +1,33 @@
 #pragma once
 
-// #include "Client.h"
-// #include "Player.h"
-// #include "Map.h"
+#include "Client.h"
+#include "Actor.h"
+#include "Map.h"
 
-// // Non-Playable Character
-// namespace AIPlayer
-// {
-//     enum class Difficulty
-//     {
-//         EASY = 1,
-//         MEDIUM = 2,
-//         HARD = 3,
-//         MAX = HARD
-//     };
+// Non-Playable Character
+namespace AIPlayer
+{
+    enum class Difficulty
+    {
+        EASY = 1,
+        MEDIUM = 2,
+        HARD = 3,
+        MAX = HARD
+    };
 
-//     class NPC : public Player
-//     {
-//     private:
-//         Client client;
-//         Difficulty difficulty;
+    class NPC : public Actor
+    {
+    public:
+        explicit NPC();
+        explicit NPC(std::unique_ptr<Client> client, const Difficulty& diff, const char& sym);
 
-//     public:
-//         explicit NPC(const Player& ai, const Client& client, const Difficulty& diff);
+        bool makeMove(const Map& map) const override;
+        bool retryMove(const Map& map) const;
 
-//         bool makeMove(const Map& map);
-//         bool retryMove(const Map& map);
-//     };
-// } // namespace AIPlayer 
+    private:
+        std::unique_ptr<Client> client;
+        Difficulty difficulty;
+    };
+} // namespace AIPlayer 
+
+using NPC = AIPlayer::NPC;

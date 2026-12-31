@@ -10,6 +10,7 @@ namespace RoundManager
     {
         std::cout << "\t\t\tT I C -- T A C -- T O E -- G A M E\t\t\t\n";
         std::cout << "\t\t\t**********************************\n";
+        
         // Game Mode Selection
         std::cout << "Main Menu:\n";
         std::cout << "1 - Human vs Human\n";
@@ -27,7 +28,27 @@ namespace RoundManager
         }
     }
 
-    void RoundController::startRound(const Player& currPlayer)
+    AIPlayer::Difficulty RoundController::setAIDifficulty() const
+    {
+        // AI difficulty selection
+        std::cout << "Enter AI Diffiulty: ";
+        std::cout << "1 - Easy - I Will let you Win\n";
+        std::cout << "2 - Medium - I Might let you Win\n";
+        std::cout << "3 - Hard - Try to Win\n";
+
+        while (true)
+        {
+            std::cout << "Enter Difficulty: ";
+            const int diff = readInt();
+
+            if (diff == 1 || diff == 2 || diff == 3)
+                return static_cast<AIPlayer::Difficulty>(diff);
+
+            std::cout << "Enter a valid Difficulty (1 or 2 or 3)!\n";
+        }
+    }
+
+    void RoundController::startRound(const Actor& currPlayer)
     {
         std::cout << std::format("Round {}:\n", round);
         std::cout << std::format("{} starts\n", currPlayer.getName());
@@ -47,7 +68,7 @@ namespace RoundManager
     }
 
 
-    bool RoundController::terminateRound(const std::optional<Player> winner)
+    bool RoundController::terminateRound(const std::optional<Actor*> winner)
     {
         if (winner)
         {
@@ -61,7 +82,7 @@ namespace RoundManager
         return true;
     }
 
-    void RoundController::terminateGame(const Player* playerList) const
+    void RoundController::terminateGame(const std::vector<Actor*> playerList) const
     {
         if (playerList[0].getScore() > playerList[1].getScore())
         {

@@ -4,6 +4,8 @@
 
 #include "GameEngine.h"
 #include "HelperMethods.h"
+#include "Player.h"
+#include "NPC.h"
 
 GameEngine::GameEngine()
     : winner{ std::nullopt }, _roundController{ std::make_unique<RoundController>() }
@@ -13,11 +15,18 @@ GameEngine::GameEngine()
     srand(time(0));
     int randVal = 0;
     randVal = (rand() % (2 - 1 + 1)) + 1; // Magic Number
+    auto symbol = [randVal](int inc) -> char { return (randVal + inc) % 2 == 0 ? 'X' : 'O'; }; // symbol randomizer
     if (_roundController->startNewGame() == GameMode::PvE)
     {
+        std::cout << "***********************************\n";
+        AIPlayer::Difficulty diff = _roundController->setAIDifficulty();
+        std::cout << "***********************************\n";
         std::cout << "Enter Player 1 Name: ";
         std::getline(std::cin, player1Name);
-        player2Name = "AI";
+        std::unique_ptr<Client> client;
+        playerList.at(0) = Player(player1Name, symbol(0));
+        playerList.at(1) = NPC(std::move(client), diff, symbol(1));
+
     }
     else
     {
@@ -25,19 +34,10 @@ GameEngine::GameEngine()
         std::getline(std::cin, player1Name);
         std::cout << "Enter Player 2 Name: ";
         std::getline(std::cin, player2Name);
+        playerList.at(0) = Player(player1Name, symbol(0));
+        playerList.at(1) = Player(player2Name, symbol(1));
     }
 
-    switch (randVal)
-    {
-    case 1:
-        playerList[0] = Player(player1Name, 'X');
-        playerList[1] = Player(player2Name, 'O');
-        break;
-    case 2:
-        playerList[0] = Player(player1Name, 'O');
-        playerList[1] = Player(player2Name, 'X');
-        break;
-    }
     std::cout << "***********************************\n";
 
     // Keep Looping till a correct value is enterred
@@ -70,10 +70,10 @@ GameEngine::GameEngine()
         << "     |     |     " << std::endl;
 
     std::cout << "***********************************\n";
-    if (playerList[0].getSymbol() == 'X')
-        currPlayer = playerList[0];
+    if (playerList.at(0).getSymbol() == 'X')
+        currPlayer = *(playerList.at(0));
     else
-        currPlayer = playerList[1];
+        currPlayer = &(*(playerList.at(1)));
 
     map = Map();
 
@@ -145,7 +145,7 @@ void GameEngine::run()
                 break;
             }
         }
-        
+
         isRoundTerminated = false;
         map.resetMap();
         playerList[0].toggleSymbol();
