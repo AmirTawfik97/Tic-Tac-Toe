@@ -31,7 +31,7 @@ The first player to reach the maximum score wins the match.
 ## Milestones
 
 - ✅ 1. Core Code (CLI)
-- 🚧 2. AI Integration (Human vs AI)
+- ✅ 2. AI Integration (Human vs AI)
 - 🚧 3. GUI (Qt)
 
 ## Requirements
@@ -63,7 +63,7 @@ Libraries to comuniocate with model:
 
 | Library | Version | Purpose |
 |---|---|---|
-| [cpp-httplib](https://github.com/yhirose/cpp-httplib) | 0.70.0 | HTTP requests to Ollama |
+| [cpp-httplib](https://github.com/yhirose/cpp-httplib) | 0.18.1 | HTTP requests to Ollama |
 | [nlohmann/json](https://github.com/nlohmann/json) | 3.12.0 | Building and reading JSON |
 
 ## Build and run (developers)
