@@ -24,9 +24,8 @@ GameEngine::GameEngine()
         std::cout << "Enter Player 1 Name: ";
         std::getline(std::cin, player1Name);
         std::unique_ptr<Client> client;
-        playerList.at(0) = Player(player1Name, symbol(0));
-        playerList.at(1) = NPC(std::move(client), diff, symbol(1));
-
+        playerList.at(0) = std::make_unique<Player>(player1Name, symbol(0));
+        playerList.at(1) = std::make_unique<NPC>(std::move(client), diff, symbol(1));
     }
     else
     {
@@ -34,8 +33,8 @@ GameEngine::GameEngine()
         std::getline(std::cin, player1Name);
         std::cout << "Enter Player 2 Name: ";
         std::getline(std::cin, player2Name);
-        playerList.at(0) = Player(player1Name, symbol(0));
-        playerList.at(1) = Player(player2Name, symbol(1));
+        playerList.at(0) = std::make_unique<Player>(player1Name, symbol(0));
+        playerList.at(1) = std::make_unique<Player>(player2Name, symbol(1));
     }
 
     std::cout << "***********************************\n";

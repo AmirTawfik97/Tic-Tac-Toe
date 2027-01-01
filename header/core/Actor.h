@@ -33,9 +33,9 @@ public:
     /// @brief make the actor make a move, Actor = user input, NPC = prompt
     /// @param map the current make
     /// @return if the input is acceptable
-    virtual bool makeMove(const Map& map) const = 0;
+    virtual int makeMove(const Map& map) const = 0;
 
-private:
+protected:
     std::string name;
     unsigned int score;
     char symbol;

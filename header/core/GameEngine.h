@@ -66,7 +66,7 @@ private:
 
 private:
   Map map;
-  std::vector<Actor&> playerList{2};
+  std::vector<std::unique_ptr<Actor>> playerList{2};
   Actor* currPlayer;
   std::optional<Actor*> winner;
   bool isRoundTerminated{ false };

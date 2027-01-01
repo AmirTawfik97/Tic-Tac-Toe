@@ -11,6 +11,8 @@ class Map : public IPrintable
     public:
     Map();
     
+    std::string getMap() const;
+    
     /// @brief update map with current player valid input
     /// @param pos position of the input
     /// @param sym symbol of the input
@@ -42,7 +44,7 @@ class Map : public IPrintable
     /// @brief check if map cells are empty
     /// @return true if none is occupied, false if all are occupied
     bool checkEmptyCell() const;
-    
+
     void print(std::ostream& os) const override;
     
     virtual ~Map();

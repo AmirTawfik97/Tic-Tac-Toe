@@ -5,7 +5,7 @@ Player::Player(const std::string& name, const char& sym)
 {
 }
 
-bool Player::makeMove(const Map& map) const
+int Player::makeMove(const Map& map) const
 {
-   return true;
+   return 1;
 }

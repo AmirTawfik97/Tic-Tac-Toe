@@ -21,11 +21,11 @@ namespace AIPlayer
         explicit NPC();
         explicit NPC(std::unique_ptr<Client> client, const Difficulty& diff, const char& sym);
 
-        bool makeMove(const Map& map) const override;
+        int makeMove(const Map& map) const override;
         bool retryMove(const Map& map) const;
 
     private:
-        std::unique_ptr<Client> client;
+        std::unique_ptr<Client> client = std::make_unique<Client>(llmclient::ClientConfig{});
         Difficulty difficulty;
     };
 } // namespace AIPlayer 

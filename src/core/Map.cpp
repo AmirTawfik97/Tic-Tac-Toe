@@ -1,5 +1,8 @@
 #include "Map.h"
 
+#include <format>
+#include <string>
+
 Map::Map()
 {
   for (int i = 0; i < 3; i++)
@@ -9,6 +12,15 @@ Map::Map()
       s_map[i][j] = ' ';
     }
   }
+}
+
+std::string Map::getMap() const
+{
+  std::string map = std::format(
+    "     |     |     \n  {}  |  {}  |  {} \n_____|_____|_____\n     |     |     \n  {}  |  {}  |  {} \n_____|_____|_____\n     |     |     \n  {}  |  {}  |  {} \n     |     |     ",
+    s_map[0][0], s_map[0][1], s_map[0][2], s_map[1][0], s_map[1][1], s_map[1][2], s_map[2][0], s_map[2][1], s_map[2][2]
+  );
+  return map;
 }
 
 void Map::updateMap(const int pos, char sym)
@@ -95,16 +107,8 @@ bool Map::checkEmptyCell() const
 
 void Map::print(std::ostream& os) const
 {
-  os <<
-    "     |     |     \n"
-    << "  " << s_map[0][0] << "  |  " << s_map[0][1] << "  |  " << s_map[0][2] << " \n"
-    << "_____|_____|_____\n"
-    << "     |     |     \n"
-    << "  " << s_map[1][0] << "  |  " << s_map[1][1] << "  |  " << s_map[1][2] << " \n"
-    << "_____|_____|_____\n"
-    << "     |     |     \n"
-    << "  " << s_map[2][0] << "  |  " << s_map[2][1] << "  |  " << s_map[2][2] << " \n"
-    << "     |     |     ";
+  os << getMap();
+    
 }
 
 char Map::getPos(const int pos)const
