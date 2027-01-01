@@ -22,7 +22,6 @@ namespace AIPlayer
         explicit NPC(const Difficulty& diff, const char& sym);
 
         int makeMove(const Map& map) const override;
-        int retryMove(const Map& map, const int& prevPosition) const;
 
     private:
         mutable Client client;

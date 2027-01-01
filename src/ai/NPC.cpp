@@ -92,11 +92,4 @@ namespace AIPlayer
         std::string out = client.ask(prompt, instruction, 36);
         return std::stoi(out);
     }
-
-    int NPC::retryMove(const Map& map, const int& prevPosition) const
-    {
-        /// TODO: Improve AI retries if first try fails 
-        return 0;
-    }
-
 }
