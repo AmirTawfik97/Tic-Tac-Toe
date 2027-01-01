@@ -7,14 +7,13 @@
 #include "Map.h"
 #include "Actor.h"
 #include "RoundController.h"
-#include "Client.h"
 
 enum class ErrorType
 {
-  NoErr = 0,
-  out_of_bound,
-  invalid,
-  MAX = invalid
+  NO_ERR = 0,
+  OUT_OF_BOUND,
+  INVALID,
+  MAX = INVALID
 };
 
 class GameEngine
@@ -30,10 +29,8 @@ public:
 
   /* Game Engine Functions */
 private:
-  
-  Client& createClient() const;
 
-/// @brief Run Game loop
+  /// @brief Run Game loop
   void run();
 
   /// @brief Shows player Score
@@ -47,7 +44,7 @@ private:
   /// @brief Update the winner player based on the complete symbol
   /// @param symbol the symbol that completes a full (Row/Column/Diagonal)
   /// @return the winner player
-  Actor& checkWinner(const char& symbol);
+  std::shared_ptr<Actor> checkWinner(const char& symbol);
 
   /// @brief checks if maximum score is reached
   /// @return if the maximum score is reached
@@ -66,9 +63,9 @@ private:
 
 private:
   Map map;
-  std::vector<std::unique_ptr<Actor>> playerList{2};
-  Actor* currPlayer;
-  std::optional<Actor*> winner;
+  std::vector<std::shared_ptr<Actor>> playerList{ 2 };
+  std::shared_ptr<Actor> currPlayer;
+  std::optional<std::shared_ptr<Actor>> winner;
   bool isRoundTerminated{ false };
   unsigned int maxScore = 0;
   std::unique_ptr<RoundController> _roundController;

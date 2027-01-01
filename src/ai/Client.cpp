@@ -23,7 +23,9 @@ namespace llmclient
         int tokens = maxOutputTokens.value_or(config.maxOutputTokens);
 
         std::string requestBody = buildRequest(prompt, instructions, tokens);
-        auto response = client.Post(config.endpoint, requestBody, "application/json");
+
+        //auto response = client.Post(config.endpoint, requestBody, "application/json");
+        auto response = client.Post(config.endpoint, config.headers, requestBody, "application/json");
 
         if (!response)
             throw std::runtime_error("HTTP request failed: " + httplib::to_string(response.error()));

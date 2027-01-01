@@ -31,7 +31,7 @@ namespace RoundManager
     AIPlayer::Difficulty RoundController::setAIDifficulty() const
     {
         // AI difficulty selection
-        std::cout << "Enter AI Diffiulty: ";
+        std::cout << "Enter AI Diffiulty: \n";
         std::cout << "1 - Easy - I Will let you Win\n";
         std::cout << "2 - Medium - I Might let you Win\n";
         std::cout << "3 - Hard - Try to Win\n";
@@ -68,11 +68,11 @@ namespace RoundManager
     }
 
 
-    bool RoundController::terminateRound(const std::optional<Actor*> winner)
+    bool RoundController::terminateRound(const std::optional<std::shared_ptr<Actor>> winner)
     {
         if (winner)
         {
-            std::cout << std::format("{} Won this round!\n", winner.value().getName());
+            std::cout << std::format("{} Won this round!\n", winner.value()->getName());
         }
         else
         {
@@ -82,14 +82,14 @@ namespace RoundManager
         return true;
     }
 
-    void RoundController::terminateGame(const std::vector<Actor*> playerList) const
+    void RoundController::terminateGame(const std::vector<std::shared_ptr<Actor>> playerList) const
     {
-        if (playerList[0].getScore() > playerList[1].getScore())
+        if (playerList.at(0)->getScore() > playerList.at(1)->getScore())
         {
-            std::cout << std::format("!!!{} is WINNER !!!\n", playerList[0].getName());
+            std::cout << std::format("!!!{} is WINNER !!!\n", playerList.at(0)->getName());
         }
         else
-            std::cout << std::format("!!!{} is WINNER !!!\n", playerList[1].getName());
+            std::cout << std::format("!!!{} is WINNER !!!\n", playerList.at(1)->getName());
     }
 
 }

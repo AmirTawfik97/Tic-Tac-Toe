@@ -15,9 +15,14 @@ int main()
 	 * Start A new Game
 	 * Instantiate a new GameEngine
 	 */
-
-	GameEngine::getInstance();
-
+	try{
+		GameEngine::getInstance();
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr<<"\nERROR: " << e.what() << "\n";
+		return 1;
+	}
 	std::cout << "Thank You for Playing !\n";
     waitForKey();
 

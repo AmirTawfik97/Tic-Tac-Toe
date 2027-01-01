@@ -47,11 +47,11 @@ namespace RoundManager
         /// @brief Mark the end of a round and who won
         /// @param winner winner player
         /// @return true if the round ended whether win/draw
-        bool terminateRound(const std::optional<Actor*> winner);
+        bool terminateRound(const std::optional<std::shared_ptr<Actor>> winner);
 
         /// @brief Mark the end of a full Game
         /// @param playerList list of players
-        void terminateGame(const std::vector<Actor*> playerList) const;
+        void terminateGame(const std::vector<std::shared_ptr<Actor>> playerList) const;
 
     private:
         int round{ 1 };

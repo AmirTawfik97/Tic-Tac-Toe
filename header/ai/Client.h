@@ -12,15 +12,15 @@ namespace llmclient
         std::string host{ "http://localhost:11434" };
         std::string endpoint{ "/v1/responses" };
         std::string modelName{ "llama3.2:3b" };
-        int connection_timeout{ 30 };
-        int read_timeout{ 30 };
-        int write_timeout{ 30 };
+        httplib::Headers headers{};
+        int connection_timeout{ 400 };
+        int read_timeout{ 400 };
+        int write_timeout{ 400 };
         int maxOutputTokens{ 20 }; // The output is just a number
     };
 
     class ModelClient
     {
-
     public:
         explicit ModelClient(ClientConfig clientConfig);
 

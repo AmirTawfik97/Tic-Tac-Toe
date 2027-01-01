@@ -23,9 +23,9 @@ GameEngine::GameEngine()
         std::cout << "***********************************\n";
         std::cout << "Enter Player 1 Name: ";
         std::getline(std::cin, player1Name);
-        std::unique_ptr<Client> client;
-        playerList.at(0) = std::make_unique<Player>(player1Name, symbol(0));
-        playerList.at(1) = std::make_unique<NPC>(std::move(client), diff, symbol(1));
+        // Client client = Client(llmclient::ClientConfig());
+        playerList.at(0) = std::make_shared<Player>(player1Name, symbol(0));
+        playerList.at(1) = std::make_shared<NPC>(diff, symbol(1));
     }
     else
     {
@@ -54,9 +54,9 @@ GameEngine::GameEngine()
 
     std::cout << "***********************************\n";
 
-    std::cout << playerList[0] << "\n"
+    std::cout << *playerList.at(0) << "\n"
         << "------------------\n"
-        << playerList[1] << std::endl;
+        << *playerList.at(1) << std::endl;
     std::cout << "***********************************" << std::endl;
     std::cout << "     |     |     \n"
         << "  " << "1" << "  |  " << "2" << "  |  " << "3" << " \n"
@@ -69,10 +69,10 @@ GameEngine::GameEngine()
         << "     |     |     " << std::endl;
 
     std::cout << "***********************************\n";
-    if (playerList.at(0).getSymbol() == 'X')
-        currPlayer = *(playerList.at(0));
+    if (playerList.at(0)->getSymbol() == 'X')
+        currPlayer = playerList.at(0);
     else
-        currPlayer = &(*(playerList.at(1)));
+        currPlayer = playerList.at(1);
 
     map = Map();
 
@@ -84,7 +84,7 @@ void GameEngine::run()
     /* Game Super Loop */
     for (;;)
     {
-        _roundController->startRound(currPlayer);
+        _roundController->startRound(*currPlayer);
         std::cout << "***********************************\n";
         printMap();
         std::cout << "***********************************\n";
@@ -96,22 +96,22 @@ void GameEngine::run()
             // Validate User Input
             do
             {
-                std::cout << std::format("{}'s input: ", currPlayer.getName());
-                pos = readInt();
+                std::cout << std::format("{}'s input: ", currPlayer->getName());
+                pos = currPlayer->makeMove(map);
                 inputStatus = playerInput(pos);
                 switch (inputStatus)
                 {
-                case ErrorType::NoErr:
-                    setMap(currPlayer, pos);
+                case ErrorType::NO_ERR:
+                    setMap(*currPlayer, pos);
                     break;
-                case ErrorType::invalid:
+                case ErrorType::INVALID:
                     std::cout << "This position is already occupied\n";
                     break;
-                case ErrorType::out_of_bound:
+                case ErrorType::OUT_OF_BOUND:
                     std::cout << "Input is outside\n";
                     break;
                 }
-            } while (inputStatus != ErrorType::NoErr);
+            } while (inputStatus != ErrorType::NO_ERR);
 
             std::cout << "***********************************\n";
             printMap();
@@ -125,7 +125,7 @@ void GameEngine::run()
             switch (roundStatus)
             {
             case RoundStatus::Win:
-                checkWinner(sym.value()).incrementScore();
+                checkWinner(sym.value())->incrementScore();
                 winner = checkWinner(sym.value());
                 isRoundTerminated = _roundController->terminateRound(winner);
                 break;
@@ -147,9 +147,9 @@ void GameEngine::run()
 
         isRoundTerminated = false;
         map.resetMap();
-        playerList[0].toggleSymbol();
-        playerList[1].toggleSymbol();
-        currPlayer = playerList[0].getSymbol() == 'X' ? playerList[0] : playerList[1];
+        playerList.at(0)->toggleSymbol();
+        playerList.at(1)->toggleSymbol();
+        currPlayer = playerList.at(0)->getSymbol() == 'X' ? playerList.at(0) : playerList.at(1);
 
         showPlayerScores();
 
@@ -169,9 +169,9 @@ void GameEngine::printMap() const
 
 void GameEngine::showPlayerScores() const
 {
-    std::cout << playerList[0] << std::endl;
+    std::cout << *playerList.at(0) << std::endl;
     std::cout << "***********************************\n";
-    std::cout << playerList[1] << std::endl;
+    std::cout << *playerList.at(1) << std::endl;
 }
 
 ErrorType GameEngine::playerInput(int pos) const
@@ -179,23 +179,23 @@ ErrorType GameEngine::playerInput(int pos) const
     if (pos >= 1 && pos <= 9)
     {
         if (map.getPos(pos) == ' ')
-            return ErrorType::NoErr;
+            return ErrorType::NO_ERR;
         else
-            return ErrorType::invalid;
+            return ErrorType::INVALID;
     }
     else
-        return ErrorType::out_of_bound;
+        return ErrorType::OUT_OF_BOUND;
 }
 
-Player& GameEngine::checkWinner(const char& symbol)
+std::shared_ptr<Actor> GameEngine::checkWinner(const char& symbol)
 {
-    return playerList[0].getSymbol() == symbol ? playerList[0] : playerList[1];
+    return playerList.at(0)->getSymbol() == symbol ? playerList.at(0) : playerList.at(1);
 }
 
 bool GameEngine::maxScoreReached() const
 {
-    if (playerList[0].getScore() >= maxScore ||
-        playerList[1].getScore() >= maxScore)
+    if (playerList.at(0)->getScore() >= maxScore ||
+        playerList.at(1)->getScore() >= maxScore)
         return true;
     else
         return false;
@@ -203,13 +203,13 @@ bool GameEngine::maxScoreReached() const
 
 void GameEngine::switchCurrentPlayer()
 {
-    if (currPlayer == playerList[0])
-        currPlayer = playerList[1];
+    if (currPlayer == playerList.at(0))
+        currPlayer = playerList.at(1);
     else
-        currPlayer = playerList[0];
+        currPlayer = playerList.at(0);
 }
 
-void GameEngine::setMap(const Player& curr, const int pos)
+void GameEngine::setMap(const Actor& curr, const int pos)
 {
     map.updateMap(pos, curr.getSymbol());
 }
