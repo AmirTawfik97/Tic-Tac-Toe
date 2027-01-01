@@ -96,8 +96,9 @@ void GameEngine::run()
             // Validate User Input
             do
             {
-                std::cout << std::format("{}'s input: ", currPlayer->getName());
+                std::cout << std::format("{}[{}]'s input: ", currPlayer->getName(), currPlayer->getSymbol());
                 pos = currPlayer->makeMove(map);
+                std::cout << std::format("{}\n", pos);
                 inputStatus = playerInput(pos);
                 switch (inputStatus)
                 {
@@ -105,6 +106,7 @@ void GameEngine::run()
                     setMap(*currPlayer, pos);
                     break;
                 case ErrorType::INVALID:
+                    std::cout << std::format("{} tried {}\n", currPlayer->getName(), pos);
                     std::cout << "This position is already occupied\n";
                     break;
                 case ErrorType::OUT_OF_BOUND:

@@ -3,13 +3,14 @@
 #include "IPrintable.h"
 
 #include <iostream>
+#include <vector>
 
 class Map : public IPrintable
 {
 public:
   Map();
 
-  std::string getMap() const;
+  std::vector<std::vector<char>> getMap() const;
 
   /// @brief update map with current player valid input
   /// @param pos position of the input
@@ -48,5 +49,5 @@ public:
   virtual ~Map();
 
 private:
-  char s_map[3][3];
+  std::vector<std::vector<char>> s_map;
 };

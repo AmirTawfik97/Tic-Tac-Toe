@@ -24,15 +24,13 @@ namespace llmclient
 
         std::string requestBody = buildRequest(prompt, instructions, tokens);
 
-        //auto response = client.Post(config.endpoint, requestBody, "application/json");
-        auto response = client.Post(config.endpoint, config.headers, requestBody, "application/json");
+        auto response = client.Post(config.endpoint, requestBody, "application/json");
 
         if (!response)
             throw std::runtime_error("HTTP request failed: " + httplib::to_string(response.error()));
 
         if (response->status != 200)
             throw std::runtime_error(std::format("HTTP error {}: {}", response->status, response->body));
-
         return parseResponse(response->body);
     }
 

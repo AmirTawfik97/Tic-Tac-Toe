@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.16)
 set(PROJECT_NAME "TicTacToe")
 
 # Dependency Versions
-set(HTTPLIB_VERSION "v0.70.0")
+set(HTTPLIB_VERSION "v0.18.1")
 set(NLOHMANN_JSON_VERSION "v3.12.0")
 
 # Use modern C++20
